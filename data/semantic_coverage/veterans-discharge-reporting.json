@@ -15,7 +15,7 @@
     "law_id": "cn_04_006",
     "article": "17",
     "module": "CnLaw.Semantics.Administrative.Veterans.DischargeReporting",
-    "theorem": "CnLaw.Semantics.Veterans.DischargeReporting.report_and_registration_cross_at_ten"
+    "theorem": "CnLaw.Semantics.Veterans.DischargeReporting.report_and_registration_cross_iff"
   },
   {
     "law_id": "cn_04_006",

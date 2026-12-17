@@ -49,21 +49,22 @@ open CnLaw CnLaw.Interpretation
 @[legal_model] def reportDeadline (approvalDay : Nat) : Nat :=
   approvalDay + 30
 
-/-- 无正当理由超过报到期限三十日，视为放弃安置待遇；失权时点为批准日起六十日。 -/
+/-- 「超过三十日」为严格超过：报到期限届满日之后第三十一日才进入失权区间，故失权时点为批准日起六十一日。
+该后果另以「无正当理由」为前提，由调用方作为独立事实核对。 -/
 @[legal_model] def waiverDay (approvalDay : Nat) : Nat :=
-  reportDeadline approvalDay + 30
+  reportDeadline approvalDay + 31
 
 @[legal_model] def reportModel : LegalModel (Nat → Nat × Nat) :=
   ⟨{ source := ⟨⟨.pending "行政法规/退役军人安置条例" "退役军人安置条例", "2024-09-01",
        ArticleId.ordinary 51, "2"⟩,
        "以逐月领取退役金、安排工作、供养方式安置的退役军士和以安排工作、供养方式安置的退役义务兵，应当按照规定时间到安置地人民政府退役军人工作主管部门报到；自主就业的退役军士和义务兵，应当自被批准退出现役之日起30日内，到安置地人民政府退役军人工作主管部门报到。无正当理由不按照规定时间报到超过30日的，视为放弃安置待遇。"⟩
      methods := [.literal]
-     conclusion := "自主就业的退役士兵自被批准退出现役之日起三十日内报到，逾期超过三十日视为放弃安置待遇；两项结果依次为报到期限与失权时点。"
-     scopeNote := "只核对自主就业一档，不涵盖「按照规定时间」报到而条文未定日数的其他安置方式。"
+     conclusion := "自主就业的退役士兵自被批准退出现役之日起三十日内报到；无正当理由逾期超过三十日视为放弃安置待遇，失权时点为批准日起六十一日。"
+     scopeNote := "只核对自主就业一档，不涵盖「按照规定时间」报到而条文未定日数的其他安置方式；「无正当理由」作为独立前提，不由本模型推定。"
      externalFacts := ["被批准退出现役的日期、是否存在正当理由。"] },
    fun approvalDay => (reportDeadline approvalDay, waiverDay approvalDay)⟩
 
-/-- 批准日与命令日同一时，报到失权（第 60 日）晚于兵役登记期限（第 40 日）。防误报；不作为缺陷入库；待法学复核。 -/
+/-- 批准日与命令日同一时，报到失权（第 61 日）晚于兵役登记期限（第 40 日）。防误报；不作为缺陷入库；待法学复核。 -/
 theorem same_day_waiver_after_registration (d : Nat) :
     registrationDeadline d < waiverDay d := by
   unfold registrationDeadline waiverDay reportDeadline
@@ -71,25 +72,40 @@ theorem same_day_waiver_after_registration (d : Nat) :
 
 /-! ## 二、批准日早于命令日时的倒挂 -/
 
-/-- 命令日比批准日晚上 21 日以上时，安置待遇失权时点早于兵役登记期限届满日。
+/-- 命令日比批准日晚上 22 日以上时，安置待遇失权时点早于兵役登记期限届满日。
 防误报；不作为缺陷入库；待法学复核。 -/
 theorem waiver_before_registration (approvalDay orderDay : Nat)
-    (h : orderDay ≥ approvalDay + 21) :
+    (h : orderDay ≥ approvalDay + 22) :
     waiverDay approvalDay < registrationDeadline orderDay := by
   unfold waiverDay reportDeadline registrationDeadline
   omega
 
-/-- 边界算例：相隔 20 日时两期限同日届满，相隔 21 日时失权先到。
+/-- 边界算例：相隔 21 日时两期限同日届满，相隔 22 日时失权先到。
 防误报；不作为缺陷入库；待法学复核。 -/
 theorem gap_boundary_witness :
-    waiverDay 0 = registrationDeadline 20 ∧ waiverDay 0 < registrationDeadline 21 := by
+    waiverDay 0 = registrationDeadline 21 ∧ waiverDay 0 < registrationDeadline 22 := by
   decide
 
-/-- 报到期限与兵役登记期限同日届满的临界间隔为 10 日：命令日晚于批准日 10 日时两者同日届满。
+/-- 报到期限与兵役登记期限同日届满，当且仅当批准日比命令日晚十日：批准在先、命令在后时，
+报到期限（批准日 + 30）会早于登记期限（命令日 + 40）。
 防误报；不作为缺陷入库；待法学复核。 -/
-theorem report_and_registration_cross_at_ten :
-    reportDeadline 10 = registrationDeadline 0 ∧
-      reportDeadline 9 < registrationDeadline 0 := by
+theorem report_and_registration_cross_iff (approvalDay orderDay : Nat) :
+    reportDeadline approvalDay = registrationDeadline orderDay ↔
+      approvalDay = orderDay + 10 := by
+  unfold reportDeadline registrationDeadline
+  omega
+
+/-- 批准日早于命令日时，报到期限恒早于登记期限；两者不会同日届满。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem report_first_when_approved_first (approvalDay orderDay : Nat)
+    (h : approvalDay < orderDay) :
+    reportDeadline approvalDay < registrationDeadline orderDay := by
+  unfold reportDeadline registrationDeadline
+  omega
+
+/-- 算例：批准日与命令日同日时，报到期限早于登记期限十日。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem same_day_report_first : reportDeadline 0 < registrationDeadline 0 := by
   decide
 
 /-- 失权时点恒晚于报到期限本身，三十日宽限不被吞掉。防误报；不作为缺陷入库；待法学复核。 -/
