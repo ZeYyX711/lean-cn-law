@@ -1,44 +1,20 @@
 [
   {
     "law_id": "cn_04_026",
-    "article": "68",
+    "article": "71",
     "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection",
-    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.collection_cap_below_both_decision_caps"
-  },
-  {
-    "law_id": "cn_04_026",
-    "article": "68",
-    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection",
-    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.cap_bypassed_by_hard_enforcement"
-  },
-  {
-    "law_id": "cn_04_026",
-    "article": "68",
-    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection",
-    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.cap_bypassed_by_remote_request"
-  },
-  {
-    "law_id": "cn_04_026",
-    "article": "68",
-    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection",
-    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.cap_binds_only_without_other_grounds"
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.water_never_shortens"
   },
   {
     "law_id": "cn_04_026",
     "article": "71",
     "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection",
-    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.water_remit_unbounded"
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.water_strictly_later"
   },
   {
     "law_id": "cn_04_026",
     "article": "71",
     "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection",
-    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.water_later_than_land"
-  },
-  {
-    "law_id": "cn_04_026",
-    "article": "67",
-    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection",
-    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.on_site_total_shorter_than_bank_window"
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.water_deadline_depends_on_landing"
   }
 ]
