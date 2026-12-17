@@ -11,7 +11,10 @@
 | 法定条款项 / 核验目的 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|
 | 第 3 款：每轮答复不少于三十日 | `minRoundDays`、`minRoundModel` | — |
-| 第 2 款：初始征求一轮，每次内容改变再触发一轮，改变次数不设上限 | `ReconsultTrace`、`rounds`、`roundsModel` | — |
+| 第 2 款：初始征求一轮；未征求时补充一轮；每次内容改变再触发一轮，改变次数不设上限 | `ReconsultTrace`、`rounds`、`roundsModel` | — |
+| 补充征求与初始征求在轮次上等价 | `rounds` | `supplement_equals_initial` |
+| 轮次随内容改变次数严格递增 | `rounds` | `rounds_strict_mono` |
+| 每轮天数固定且为正时，轮次增加使合计时间严格增加 | `totalDays` | `totalDays_strict_mono` |
 | 每轮不少于三十日时合计时间不少于轮次乘三十日 | `totalDays`、`minRoundDays` | `total_ge_thirty_per_round` |
 | 对任意合计上限都存在超过它的轮次：条文没有总期限 | `totalDays`、`rounds` | `no_total_cap` |
 | 三轮各三十日合计九十日，恰达单轮「通常」上限；四轮即超过 | `totalDays` | `three_rounds_reach_single_cap` |

@@ -9,7 +9,10 @@ Corpus basis (`lexifina/china-law@8cfb75cf`, Military Facilities Protection Law,
 | Statutory element / purpose | Lean 4 symbols | Theorems |
 |---|---|---|
 | Paragraph 3: each round allows at least thirty days | `minRoundDays`, `minRoundModel` | — |
-| Paragraph 2: one initial round, one more for each change during approval, with no limit on the number of changes | `ReconsultTrace`, `rounds`, `roundsModel` | — |
+| Paragraph 2: one initial round, one supplement round if consultation was missed, one more for each change during approval, with no limit on the number of changes | `ReconsultTrace`, `rounds`, `roundsModel` | — |
+| A supplement round counts the same as an initial round | `rounds` | `supplement_equals_initial` |
+| The number of rounds strictly increases with the number of content changes | `rounds` | `rounds_strict_mono` |
+| With a fixed positive number of days per round, more rounds strictly increase total time | `totalDays` | `totalDays_strict_mono` |
 | With at least thirty days per round, total time is at least thirty times the number of rounds | `totalDays`, `minRoundDays` | `total_ge_thirty_per_round` |
 | For any total cap there is a number of rounds exceeding it: the text sets no total limit | `totalDays`, `rounds` | `no_total_cap` |
 | Three rounds of thirty days reach ninety days, exactly the single-round "usual" cap; four exceed it | `totalDays` | `three_rounds_reach_single_cap` |
