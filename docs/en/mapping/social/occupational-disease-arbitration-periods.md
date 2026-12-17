@@ -13,7 +13,7 @@ Corpus basis (`lexifina/china-law@8cfb75cf`):
 | The two caps cannot both hold: no period is both ≤ 30 and ≥ 45 days | `awardMaxOccupational`, `awardMaxGeneralPlain` | `no_common_award_deadline` |
 | Extension does not remove the conflict: 60 days still exceeds 30 | `awardMaxGeneralExtended` | `conflict_survives_extension` |
 | Conflict band: days 31–45 both breach Article 49 and comply with Article 43 | `awardMaxOccupational`, `awardMaxGeneralPlain` | `award_day_in_conflict_band` |
-| With an extension the band widens from 15 to 30 days | `awardMaxGeneralExtended`, `awardMaxGeneralPlain` | `award_band_width_with_extension` |
+| Patch: raising the Article 49 cap to forty-five days lets both caps hold, and any cap still below forty-five keeps the conflict | `awardMaxGeneralPlain` | `aligned_cap_is_minimal` |
 | Anchoring the overdue outlet at 45 days versus 30 days gives opposite answers on days 31–45 | `outletAtGeneralLimit`, `outletAtOccupationalLimit` | `outlet_readings_disagree` |
 | Employer window: fifteen days from the end of the procedure | `employerWindowOpen`, `employerWindowModel` | — |
 | Worker window: fifteen days from receipt of the award | `workerWindowOpen`, `workerWindowModel` | — |

@@ -18,7 +18,7 @@
 | 两个上限不能同时成立：不存在既 ≤ 30 日又 ≥ 45 日的期限 | `awardMaxOccupational`、`awardMaxGeneralPlain` | `no_common_award_deadline` |
 | 延期不消除冲突：60 日同样高于 30 日 | `awardMaxGeneralExtended` | `conflict_survives_extension` |
 | 冲突区间：第 31–45 日同时「违反第 49 条」且「符合第 43 条」 | `awardMaxOccupational`、`awardMaxGeneralPlain` | `award_day_in_conflict_band` |
-| 延期后冲突区间宽度由 15 日扩至 30 日 | `awardMaxGeneralExtended`、`awardMaxGeneralPlain` | `award_band_width_with_extension` |
+| 修法补丁：把第 49 条上限提高到四十五日后两个上限可同时成立，且任何仍低于四十五日的上限都保留冲突 | `awardMaxGeneralPlain` | `aligned_cap_is_minimal` |
 | 逾期出口锚定 45 日与锚定 30 日，在第 31–45 日给出相反结论 | `outletAtGeneralLimit`、`outletAtOccupationalLimit` | `outlet_readings_disagree` |
 | 用人单位窗口：自程序结束日起 15 日 | `employerWindowOpen`、`employerWindowModel` | — |
 | 劳动者窗口：自收到裁决书起 15 日 | `workerWindowOpen`、`workerWindowModel` | — |

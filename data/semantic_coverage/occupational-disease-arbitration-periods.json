@@ -21,7 +21,7 @@
     "law_id": "cn_06_015",
     "article": "49",
     "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
-    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.award_band_width_with_extension"
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.aligned_cap_is_minimal"
   },
   {
     "law_id": "cn_06_015",

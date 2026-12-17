@@ -98,13 +98,15 @@ theorem award_day_in_conflict_band (d : Nat) :
   simp only [awardMaxOccupational, awardMaxGeneralPlain]
   omega
 
-/-- 延期情形下冲突区间扩至第三十一日至六十日，宽度为三十日。
+/-- 修法补丁：把第 49 条的裁决上限提高到四十五日（与第 43 条对齐）后，两个上限可以同时成立；
+任何仍低于四十五日的上限都保留冲突，故对齐必须达到四十五日。
 防误报；不作为缺陷入库；待法学复核。 -/
-theorem award_band_width_with_extension :
-    (awardMaxGeneralExtended - awardMaxOccupational = 30) ∧
-    (awardMaxGeneralPlain - awardMaxOccupational = 15) := by
-  simp only [awardMaxOccupational, awardMaxGeneralPlain, awardMaxGeneralExtended]
-  decide
+theorem aligned_cap_is_minimal :
+    (∃ n : Nat, n ≤ 45 ∧ awardMaxGeneralPlain ≤ n) ∧
+    (∀ cap : Nat, cap < awardMaxGeneralPlain → ¬ ∃ n : Nat, n ≤ cap ∧ awardMaxGeneralPlain ≤ n) := by
+  refine ⟨⟨awardMaxGeneralPlain, by decide, Nat.le_refl _⟩, ?_⟩
+  rintro cap h ⟨n, h₁, h₂⟩
+  omega
 
 /-! ## 二、逾期起诉出口的起算点 -/
 
