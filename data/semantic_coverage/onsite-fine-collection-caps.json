@@ -15,6 +15,6 @@
     "law_id": "cn_04_026",
     "article": "71",
     "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection",
-    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.water_deadline_depends_on_landing"
+    "theorem": "CnLaw.Semantics.AdministrativePenalty.OnSiteCollection.water_deadline_not_determined_by_collection"
   }
 ]

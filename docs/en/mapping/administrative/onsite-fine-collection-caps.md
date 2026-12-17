@@ -12,7 +12,7 @@ Corpus basis (`lexifina/china-law@8cfb75cf`, Administrative Penalty Law, nationa
 | Agency pays into the designated bank: the two-day length is fixed, but the text does not say what it runs from, so the start day is external | `agencyRemitDeadline`, `agencyRemitModel` | — |
 | When landing is not earlier than collection, the water deadline is not earlier than the land one; the water branch only moves it later | `officerRemitDeadline` | `water_never_shortens` |
 | When landing is later than collection, the water deadline is strictly later | `officerRemitDeadline` | `water_strictly_later` |
-| For one collection day, different landing days give different deadlines: the water deadline is not a function of the collection day | `officerRemitDeadline` | `water_deadline_depends_on_landing` |
+| Before landing is fixed the deadline cannot be derived from the collection day: for one collection day there are two deadlines arbitrarily far apart | `officerRemitDeadline` | `water_deadline_not_determined_by_collection` |
 
 **Start-point structure**: on land the deadline follows from the collection day alone. The water branch uses a separate start point, the day of landing; once that day is fixed the deadline follows, and it can only be later than the land reading, never earlier. So "landing unknown, water deadline unknown" follows from the start point resting on an external fact, not from an arithmetic gap in the period. The topic checks that dependence only; it does not call it a legislative defect and does not speculate how landing is established.
 

@@ -14,7 +14,7 @@
 | 行政机关缴付指定银行：二日长度确定，起算日条文未写明，由外部给定 | `agencyRemitDeadline`、`agencyRemitModel` | — |
 | 抵岸不早于收缴时，水上截止日不早于陆上截止日，水上分支只会推后 | `officerRemitDeadline` | `water_never_shortens` |
 | 抵岸晚于收缴时，水上截止日严格晚于陆上截止日 | `officerRemitDeadline` | `water_strictly_later` |
-| 同一收缴日下抵岸日不同则截止日不同：水上截止日不是收缴日的函数 | `officerRemitDeadline` | `water_deadline_depends_on_landing` |
+| 抵岸日未定时截止日不能由收缴日推出：同一收缴日下存在相差任意远的两个截止日 | `officerRemitDeadline` | `water_deadline_not_determined_by_collection` |
 
 **本条的起算结构**：陆上分支的截止日由收缴日唯一决定；水上分支另设「抵岸之日」为起算点，
 抵岸日一旦确定，截止日随之确定，且只会比陆上口径更晚，不会更早。

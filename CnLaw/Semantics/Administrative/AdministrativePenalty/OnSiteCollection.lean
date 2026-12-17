@@ -75,12 +75,21 @@ theorem water_strictly_later (collectedDay landingDay : Nat)
   simp
   omega
 
-/-- 同一收缴日下，抵岸日不同则截止日不同：水上截止日不是收缴日的函数，
-抵岸日未定时不能仅由收缴日推出。防误报；不作为缺陷入库；待法学复核。 -/
-theorem water_deadline_depends_on_landing (collectedDay : Nat) :
-    officerRemitDeadline true collectedDay 0 ≠
-      officerRemitDeadline true collectedDay 1 := by
-  unfold officerRemitDeadline
-  simp
+/-- 抵岸日未定时，水上交款截止日不能由收缴日推出：同一收缴日下，
+抵岸日每相差一日，截止日就相差一日，故不存在与抵岸日无关的唯一定值。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem water_deadline_not_determined_by_collection (collectedDay bound : Nat) :
+    ∃ landingDay landingDay', collectedDay ≤ landingDay ∧ collectedDay ≤ landingDay' ∧
+      officerRemitDeadline true collectedDay landingDay ≠
+        officerRemitDeadline true collectedDay landingDay' ∧
+      officerRemitDeadline true collectedDay landingDay' > bound := by
+  refine ⟨collectedDay, max collectedDay bound + 1, Nat.le_refl _,
+    Nat.le_trans (Nat.le_max_left _ _) (Nat.le_succ _), ?_, ?_⟩
+  · unfold officerRemitDeadline
+    simp
+    omega
+  · unfold officerRemitDeadline
+    simp
+    omega
 
 end CnLaw.Semantics.AdministrativePenalty.OnSiteCollection
