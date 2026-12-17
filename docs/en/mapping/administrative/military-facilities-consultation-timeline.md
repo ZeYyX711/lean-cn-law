@@ -1,31 +1,28 @@
-## Military Facilities Protection Law Article 36: a soft reply ceiling and unbounded consultation rounds (`CnLaw/Semantics/Administrative/MilitaryFacilities/ConsultationTimeline.lean`)
+## Military Facilities Protection Law Article 36(2): no total time limit on re-consultation rounds (`CnLaw/Semantics/Administrative/MilitaryFacilities/ConsultationTimeline.lean`)
 
-Corpus basis (`lexifina/china-law@8cfb75cf`, Military Facilities Protection Law, national skeleton `cn_04_016`, in force 1 August 2021):
+Corpus basis (`lexifina/china-law@8cfb75cf`, Military Facilities Protection Law, national skeleton `cn_04_016`, in force 1 August 2021), Article 36:
 
-- Article 36(2): the approving department must review whether the military authority was consulted; if not, it must require supplementary consultation; **if the project changes during approval in a way that may affect military facilities, it must consult the military authority again**.
-- Article 36(3): the military authority must reply in writing within **thirty days** of receiving the request; where it must consult a superior authority or conduct survey, measurement or testing, the period may be extended, **but normally must not exceed ninety days**.
-
-The module checks text and arithmetic only. It does not decide whether consultation of a superior authority or survey, measurement or testing is actually needed, whether a change may affect military facilities, or how "normally" applies in a given case.
+- Paragraph 1: planning and projects that may affect the protection of military facilities require written consultation of the relevant military organ.
+- Paragraph 2: the approving department reviews whether consultation occurred; missing consultation must be supplemented; **where a change to the project during approval may affect the protection of military facilities, the military organ must be consulted again**.
+- Paragraph 3: the military organ replies in writing within thirty days of receiving the request; where it must consult a superior organ or conduct survey, measurement or testing, the reply may be extended, but usually not beyond ninety days.
 
 | Statutory element / purpose | Lean 4 symbols | Theorems |
 |---|---|---|
-| Article 36(3): thirty-day base and ninety-day extension for one round | `baseReplyDay`, `extendedReplyDay` | `extended_not_before_base` |
-| Without further review, a reply from day 31 on is non-compliant | `replyCompliant` | `base_reply_expires` |
-| With further review, the paragraph only says "normally" no more than ninety days, so any reply length complies | `replyCompliant` | `extended_reply_always_compliant` |
-| Article 36(2): trigger for renewed consultation and the round total | `totalReplyDays`, `art36p2Model` | — |
-| For any given bound some number of rounds exceeds it | `totalReplyDays` | `rounds_unbounded` |
-| Two rounds total 180 days, beyond any single-round ceiling | `totalReplyDays` | `two_rounds_exceed_single_cap` |
-| The round total never decreases as rounds increase | `totalReplyDays` | `rounds_monotone` |
+| Paragraph 3: each round allows at least thirty days | `minRoundDays`, `minRoundModel` | — |
+| Paragraph 2: one initial round, one more for each change during approval, with no limit on the number of changes | `ReconsultTrace`, `rounds`, `roundsModel` | — |
+| With at least thirty days per round, total time is at least thirty times the number of rounds | `totalDays`, `minRoundDays` | `total_ge_thirty_per_round` |
+| For any total cap there is a number of rounds exceeding it: the text sets no total limit | `totalDays`, `rounds` | `no_total_cap` |
+| Three rounds of thirty days reach ninety days, exactly the single-round "usual" cap; four exceed it | `totalDays` | `three_rounds_reach_single_cap` |
 
-**Two structural features**: first, "normally must not exceed ninety days" is a soft ceiling, so a reply beyond ninety days breaches nothing in this paragraph and a single round has no hard outer bound; second, Article 36(2) requires renewed consultation whenever the project changes but caps neither the number of rounds nor the total approval time, so the cumulative period grows linearly with rounds and has no outer bound. Together, a project that keeps changing can sit in consultation indefinitely without breaching any paragraph of Article 36.
+**Structure**: paragraph 2 ties re-consultation to a change of content but limits neither the number of changes nor any total time for the approval. Paragraph 3 constrains only a single round; the thirty-day base, the ninety-day "usual" cap and the external exception for going beyond ninety days all apply per round. The result is a limit per round and no total limit across rounds: three rounds of thirty days reach ninety, exactly the single-round cap, and four already exceed it. The topic checks this time structure only; it does not judge whether repeated changes are reasonable in a given case and does not characterise defence-security re-review as a defect.
 
-**Model boundary**: dates are integer day numbers on one time base, with no calendar conversion, working-day rules, service time or travel time. `totalReplyDays` only accumulates ninety days per round; it does not assume every round uses the full period, nor does it model other suspension grounds.
+**Model boundary**: each round is counted at no fewer than thirty days, ignoring extensions and exceptions; dates are integer day numbers on one time base, with no calendar conversion.
 
 ## Overlap and coverage
 
-- `data/semantic_coverage` previously registered no article of the Military Facilities Protection Law (72 articles); this topic adds Article 36.
-- The unified defect ledger lists only Articles 34/57 (penalty omits building civilian facilities) and 11/19 (authority to delimit military zones) for this law; neither touches the Article 36 reply period or rounds.
-- No open pull request covers military facilities protection.
+- Open pull request #2019 (`MilitaryFacilities/ProtectionAndApprovals.lean`) already covers Article 36(2)–(3): the thirty-day base, the ninety-day "usual" cap, the external exception for exceeding ninety days (`art36ReplyDeadlineDays`, `art36ReplyTimely`) and the approval gate (`art36ApprovalGateStatus`), including the 30/31 and 90/91 day boundaries. This topic does not repeat them and adds only the uncovered point: no total limit across rounds.
+- The unified defect ledger has no entry on Article 36 multi-round timing.
+- `data/semantic_coverage` gains Article 36 here; combined with #2019 the article is fully covered.
 
 ## Re-verification
 
