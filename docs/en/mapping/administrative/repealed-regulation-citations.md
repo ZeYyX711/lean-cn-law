@@ -6,30 +6,35 @@ that field empty, so they are silently skipped. This topic verifies five provisi
 is still in force while the cited regulation has been wholly repealed**.
 
 New module `CnLaw.Semantics.Administrative.RepealedReference.CitedRepealedRegulations`,
-namespace `CnLaw.Semantics.RepealedRegulationCitations`. Pinned corpus `lexifina/china-law@8cfb75cf`,
-as-of date 2026-12-12.
+namespace `CnLaw.Semantics.RepealedRegulationCitations`. Pinned corpus `lexifina/china-law@8cfb75cf`
+and official State Council Decree No. 747 text, as-of date 2026-12-12.
 
-| Citing provision (in force) | Cited repealed regulation | Repeal basis |
+| Citing provision (in force, current edition effective date) | Cited repealed regulation (initial effective → repealed) | Repeal basis |
 | --- | --- | --- |
-| Urban Collective Enterprises Regulation art. 20 | Enterprise Legal Person Registration Regulation | Market Entity Registration Regulation art. 55 (2022-03-01) |
-| WEEE Recovery Regulation art. 22 | Company Registration Regulation | Market Entity Registration Regulation art. 55 (2022-03-01) |
-| Rule-Making Procedure Regulation art. 34 | Regulation Filing Regulation | Regulation Filing Review Regulation art. 26 (2024-11-01) |
-| Financial Institution Revocation Regulation art. 34 | Measures for Banning Illegal Financial Institutions and Activities | Prevention of Illegal Fundraising Regulation art. 40 (2021-05-01) |
-| Medical Malpractice Regulation art. 60(2) | Family Planning Technical Services Regulation | State Council repeal decision of 2021-09-09 |
+| Urban Collective Enterprises Regulation art. 20 (2016-02-06) | Enterprise Legal Person Registration Regulation (1988-07-01 → 2022-03-01) | Market Entity Registration Regulation art. 55 (2022-03-01) |
+| WEEE Recovery Regulation art. 22 (2019-03-02) | Company Registration Regulation (1994-07-01 → 2022-03-01) | Market Entity Registration Regulation art. 55 (2022-03-01) |
+| Rule-Making Procedure Regulation art. 34 (2018-05-01) | Regulation Filing Regulation (2002-01-01 → 2024-11-01) | Regulation Filing Review Regulation art. 26 (2024-11-01) |
+| Financial Institution Revocation Regulation art. 34 (2001-12-15) | Measures for Banning Illegal Financial Institutions and Activities (1998-07-13 → 2021-05-01) | Prevention of Illegal Fundraising Regulation art. 40 (2021-05-01) |
+| Medical Malpractice Regulation art. 60(2) (2002-09-01) | Family Planning Technical Services Regulation (2001-10-01 → 2021-09-09) | State Council Decree No. 747 repeal decision (2021-09-09) |
 
-Proofs: `collectiveEnterprise_art20_cites_repealed`, `weee_art22_cites_repealed`,
-`ruleMaking_art34_cites_repealed`, `financialRevocation_art34_cites_repealed`,
-`medicalMalpractice_art60_cites_repealed`, combined in `all_five_cite_repealed`;
-`five_distinct_repealed_targets` shows the five citations land on five distinct regulations;
-`all_five_were_valid_when_enacted` shows each citation pointed to a regulation in force at enactment.
+Structure and proofs: each citing provision is modeled as a structured `RepealedCitationRecord`
+binding an explicit `RepealedTargetId`, the citing edition's effective date, the target regulation's
+initial effective and repeal dates, and verbatim official supporting sources for all four repeal bases.
+`targetInForceOn` and `targetRepealedBy` are characterized universally by `target_in_force_iff`,
+`target_repealed_iff`, and `target_in_force_and_repealed_disjoint`. `all_five_targets_repealed_by_asOf`
+proves all five cited regulations are repealed by the as-of date; `five_distinct_repealed_targets`
+deduplicates directly by `targetId` to prove five distinct targets; `all_five_targets_in_force_at_citing_edition`
+checks both initial-effective lower bounds and repeal upper bounds at each citing edition's effective date;
+and `registration_regulation_not_in_force_before_effective`, `registration_regulation_in_force_before_repeal`,
+`registration_regulation_repealed_on_stop_day`, and `verdict_depends_on_date` verify the exact date boundaries.
 
-**Difference from the renumbering topic**: no article number moved here. The failure comes from the
-cited regulation being repealed as a whole, so there is no "point to another article of the same law"
-fix; only redirection to the successor regulation or amendment by the issuing authority.
+**Nature of failure**: unlike article renumbering after a statute revision, this failure arises from
+whole-instrument repeal, so there is no "point to another article of the same instrument" fix;
+resolution requires redirecting to a successor regulation or amending the citing text.
 
-The model checks only two facts: the citing provision is in force, and the cited regulation was repealed
-by the as-of date. It does not decide which successor regulation applies to a case, and does not
-characterise the defect.
+The model checks only two factual questions: whether each cited regulation was in force when the
+citing provision's current edition took effect, and whether it has been wholly repealed by the as-of
+date. It does not decide which successor regulation applies to a case, and does not classify the defect.
 
 ## Duplication and coverage
 
@@ -37,7 +42,6 @@ characterise the defect.
 `build_repealed_registry` accepts only repeal entries with a non-empty `repealed_on`, while these five
 regulations have both `repealed_on` and `repealed_by` empty in
 `corpus/catalog/admin_regulations_lock.json` (`reconciliation_reason` is `mirror_repeal_confirmed`).
-This is not a one-off: only 19 of 99 repealed administrative regulations carry a repeal date.
-
-The existing `cross-reference-renumber` and `company-law-art146-citation` topics cover article
-renumbering, which is a different failure mode.
+This is not a one-off: only 19 of 99 repealed administrative regulations carry a repeal date. This topic
+addresses whole-instrument repeal in administrative regulations and does not overlap with existing
+article-renumbering modules.
