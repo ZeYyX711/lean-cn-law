@@ -10,8 +10,8 @@
 
 | 法定条款项 / 核验目的 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|
-| 执法人员交至行政机关：陆上自收缴日、水上自抵岸日起二日 | `officerRemitDeadline`、`officerRemitModel` | — |
-| 行政机关缴付指定银行：二日长度确定，起算日条文未写明，由外部给定 | `agencyRemitDeadline`、`agencyRemitModel` | — |
+| 执法人员交至行政机关：陆上自收缴日、水上自抵岸日起二日 | `officerRemitDeadline`、`officerRemitModel` | `officer_remit_land_eq`、`officer_remit_water_eq` |
+| 行政机关缴付指定银行：二日长度确定，起算日条文未写明，由外部给定 | `agencyRemitDeadline`、`agencyRemitModel` | `agency_remit_eq` |
 | 抵岸不早于收缴时，水上截止日不早于陆上截止日，水上分支只会推后 | `officerRemitDeadline` | `water_never_shortens` |
 | 抵岸晚于收缴时，水上截止日严格晚于陆上截止日 | `officerRemitDeadline` | `water_strictly_later` |
 | 抵岸日未定时截止日不能由收缴日推出：同一收缴日下存在相差任意远的两个截止日 | `officerRemitDeadline` | `water_deadline_not_determined_by_collection` |
@@ -24,7 +24,7 @@
 **行政机关一侧**：第 71 条只说行政机关「应当在二日内」缴付银行，没有写明二日自何日起算。
 本专题以外部给定的起算日表示，不把它推定为执法人员交款的次日。
 
-**建模边界**：日期为同一时基的整数日序号，不换算日历、不使用工作日规则；水上情形假定抵岸不早于收缴。
+**建模边界**：依《行政处罚法》第 85 条（期间以日计算的，不包括法定节假日），本模型日期按统一工作日序整数表示，不换算具体公历节假日；水上情形假定抵岸不早于收缴。
 
 ## 查重与覆盖说明
 
@@ -38,6 +38,6 @@
 ```sh
 lake env lean CnLaw/Semantics/Administrative/AdministrativePenalty/OnSiteCollection.lean
 python scripts/semantic_coverage.py --law-id cn_04_026
-python scripts/verify_all.py --stage topic
-python scripts/check_semantics_conformance.py --base <base>
+python scripts/verify_all.py --stage topic --base origin/main
+python scripts/check_semantics_conformance.py --base origin/main
 ```

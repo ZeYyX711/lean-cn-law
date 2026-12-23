@@ -8,8 +8,8 @@ Corpus basis (`lexifina/china-law@8cfb75cf`, Administrative Penalty Law, nationa
 
 | Statutory element / purpose | Lean 4 symbols | Theorems |
 |---|---|---|
-| Officer to agency: two days from collection on land, from landing on water | `officerRemitDeadline`, `officerRemitModel` | — |
-| Agency pays into the designated bank: the two-day length is fixed, but the text does not say what it runs from, so the start day is external | `agencyRemitDeadline`, `agencyRemitModel` | — |
+| Officer to agency: two days from collection on land, from landing on water | `officerRemitDeadline`, `officerRemitModel` | `officer_remit_land_eq`, `officer_remit_water_eq` |
+| Agency pays into the designated bank: the two-day length is fixed, but the text does not say what it runs from, so the start day is external | `agencyRemitDeadline`, `agencyRemitModel` | `agency_remit_eq` |
 | When landing is not earlier than collection, the water deadline is not earlier than the land one; the water branch only moves it later | `officerRemitDeadline` | `water_never_shortens` |
 | When landing is later than collection, the water deadline is strictly later | `officerRemitDeadline` | `water_strictly_later` |
 | Before landing is fixed the deadline cannot be derived from the collection day: for one collection day there are two deadlines arbitrarily far apart | `officerRemitDeadline` | `water_deadline_not_determined_by_collection` |
@@ -18,7 +18,7 @@ Corpus basis (`lexifina/china-law@8cfb75cf`, Administrative Penalty Law, nationa
 
 **Agency side**: Article 71 says the agency shall pay within two days but does not say what the two days run from. The model takes that start day as external input and does not assume it is the day after the officer's remittance.
 
-**Model boundary**: dates are integer day numbers on one time base, with no calendar conversion or working-day rules; the water case assumes landing is not earlier than collection.
+**Model boundary**: per Administrative Penalty Law Article 85 (day-denominated periods exclude statutory public holidays), the integer day indices represent uniform workday indices without concrete calendar conversion; the water case assumes landing is not earlier than collection.
 
 ## Overlap and coverage
 
@@ -32,6 +32,6 @@ Corpus basis (`lexifina/china-law@8cfb75cf`, Administrative Penalty Law, nationa
 ```sh
 lake env lean CnLaw/Semantics/Administrative/AdministrativePenalty/OnSiteCollection.lean
 python scripts/semantic_coverage.py --law-id cn_04_026
-python scripts/verify_all.py --stage topic
-python scripts/check_semantics_conformance.py --base <base>
+python scripts/verify_all.py --stage topic --base origin/main
+python scripts/check_semantics_conformance.py --base origin/main
 ```

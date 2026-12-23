@@ -15,11 +15,11 @@ import CnLaw.Kernel.LegalModel.Attributes
 2. 水上交款的截止日由抵岸日决定，抵岸日不早于收缴日时只会推后、不会提前；
 3. 抵岸日未定时，水上交款的截止日不能仅由收缴日推出——这是本条的起算点依赖外部事实，不是算术缺口。
 
-第 3 款的「行政机关应当在二日内将罚款缴付指定的银行」未写明二日自何日起算，本模块以外部给定的起算日
+同款第三分句的「行政机关应当在二日内将罚款缴付指定的银行」未写明二日自何日起算，本模块以外部给定的起算日
 `agencyStartDay` 表示，不推定其为执法人员交款的次日。
 
 边界：不判断个案是否在水上收缴、抵岸日如何认定，也不评价该起算点是否为立法有意设计。
-日期以同一时基的整数日序号表示。
+依《行政处罚法》第 85 条（期间以日计算的，不包括法定节假日），本模型整数日序号按统一工作日序理解，不换算具体公历节假日。
 -/
 
 namespace CnLaw.Semantics.AdministrativePenalty.OnSiteCollection
@@ -54,7 +54,19 @@ open CnLaw CnLaw.Interpretation
      externalFacts := ["行政机关缴付银行二日的起算日。"] },
    agencyRemitDeadline⟩
 
-/-! ## 一、水上分支只会推后、不会提前 -/
+/-! ## 一、精确两日等式与水上分支推后性质 -/
+
+/-- 陆上交款截止日精确等于收缴日加 2 日，且独立于抵岸日。防误报；不作为缺陷入库；待法学复核。 -/
+theorem officer_remit_land_eq (collectedDay landingDay : Nat) :
+    officerRemitDeadline false collectedDay landingDay = collectedDay + 2 := rfl
+
+/-- 水上交款截止日精确等于抵岸日加 2 日。防误报；不作为缺陷入库；待法学复核。 -/
+theorem officer_remit_water_eq (collectedDay landingDay : Nat) :
+    officerRemitDeadline true collectedDay landingDay = landingDay + 2 := rfl
+
+/-- 行政机关缴付指定银行的截止日精确等于外部起算日加 2 日。防误报；不作为缺陷入库；待法学复核。 -/
+theorem agency_remit_eq (agencyStartDay : Nat) :
+    agencyRemitDeadline agencyStartDay = agencyStartDay + 2 := rfl
 
 /-- 抵岸不早于收缴时，水上截止日不早于陆上截止日：水上分支只会推后、不会提前。
 防误报；不作为缺陷入库；待法学复核。 -/
