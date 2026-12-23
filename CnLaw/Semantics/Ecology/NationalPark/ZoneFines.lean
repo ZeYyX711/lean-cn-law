@@ -120,7 +120,7 @@ theorem core_not_lighter (t : Tier) :
 @[legal_model] def art58Model : LegalModel (Bool → Nat × Nat) :=
   ⟨{ source := art58
      methods := [.literal]
-     conclusion := "范围内活动造成生态破坏的，核心保护区十万元至五十万元，一般控制区五万元至二十万元。"
+     conclusion := "范围内活动未采取必要措施并造成生态破坏的，核心保护区十万元至五十万元，一般控制区五万元至二十万元。"
      scopeNote := "只核对生态破坏一档的金额，不重复 ProtectiveMeasures.lean 已建模的其他要件。"
      externalFacts := ["活动所在分区。"] },
    art58DamageBand⟩
@@ -132,23 +132,24 @@ theorem out_of_scope_strictly_heavier (core : Bool) :
     (art58DamageBand core).2 < (zoneBand core .ecologicalDamage).2 := by
   cases core <;> decide
 
-/-- 差异倍数为十倍：两档上限之比恒为十。
+/-- 差异倍数为十倍：经由 `zoneBandModel.expected` 与 `art58Model.expected` 核验，两个分区下生态破坏档的下限与上限之比恒为十。
 防误报；不作为缺陷入库；待法学复核。 -/
 theorem tenfold_gap (core : Bool) :
-    (zoneBand core .ecologicalDamage).2 = 10 * (art58DamageBand core).2 := by
+    (zoneBandModel.expected core .ecologicalDamage).1 = 10 * (art58Model.expected core).1 ∧
+    (zoneBandModel.expected core .ecologicalDamage).2 = 10 * (art58Model.expected core).2 := by
   cases core <;> decide
 
-/-- 第 58 条核心保护区生态破坏的上限（五十万元），低于第 55 条违法修筑设施的上限（一百万元），
-也低于第 55 条生态破坏的下限（一百万元）：范围内活动造成破坏，罚款上限低于超范围活动仅修筑设施的上限。
+/-- 第 58 条核心保护区（范围内活动未采取必要措施并造成生态破坏）的上限（五十万元），低于第 55 条违法修筑设施的上限（一百万元），
+也低于第 55 条生态破坏的下限（一百万元）：在「范围内活动未采取必要措施」前提下，第 58 条生态破坏罚款上限低于第 55 条超范围修筑设施上限。
 防误报；不作为缺陷入库；待法学复核。 -/
 theorem in_scope_cap_below_construction_cap :
     (art58DamageBand true).2 < (zoneBand true .construction).2 := by
   decide
 
-/-- 存在具体金额同时落在第 58 条核心保护区生态破坏档内与第 55 条修筑设施档内；
+/-- 存在具体金额（20 万元）同时落在第 58 条核心保护区生态破坏档内（10–50 万元）与第 55 条修筑设施档内（10–100 万元）；
 同一金额在两条下都可成立，说明差异不是区间口径不同，而是档位本身错开。
 防误报；不作为缺陷入库；待法学复核。 -/
-theorem bands_overlap_at_fifty_thousand :
+theorem bands_overlap_at_two_hundred_thousand :
     (art58DamageBand true).1 ≤ 200000 ∧ 200000 ≤ (art58DamageBand true).2 ∧
     (zoneBand true .construction).1 ≤ 200000 ∧ 200000 ≤ (zoneBand true .construction).2 := by
   decide
