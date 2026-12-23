@@ -64,6 +64,27 @@ open CnLaw CnLaw.Interpretation
      externalFacts := ["被批准退出现役的日期、是否存在正当理由。"] },
    fun approvalDay => (reportDeadline approvalDay, waiverDay approvalDay)⟩
 
+/-- 士兵的兵役登记期限精确等于下达退出现役命令之日加 40 日。防误报；不作为缺陷入库；待法学复核。 -/
+theorem registration_deadline_eq (dischargeOrderDay : Nat) :
+    registrationDeadline dischargeOrderDay = dischargeOrderDay + 40 := rfl
+
+/-- 自主就业退役士兵的报到期限精确等于被批准退出现役之日加 30 日。防误报；不作为缺陷入库；待法学复核。 -/
+theorem report_deadline_eq (approvalDay : Nat) :
+    reportDeadline approvalDay = approvalDay + 30 := rfl
+
+/-- 「超过三十日」为严格超过：第 60 日仍未超过，第 61 日为失权首日，精确等于被批准退出现役之日加 61 日。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem waiver_day_eq (approvalDay : Nat) :
+    waiverDay approvalDay = approvalDay + 61 ∧ approvalDay + 60 < waiverDay approvalDay := by
+  unfold waiverDay reportDeadline
+  omega
+
+/-- 同时锁定 `reportModel.expected` 返回对两项：(报到期限 = 批准日 + 30, 失权首日 = 批准日 + 61)。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem report_model_eq (approvalDay : Nat) :
+    reportModel.expected approvalDay = (approvalDay + 30, approvalDay + 61) := by
+  simp [reportModel, waiverDay, reportDeadline, Nat.add_assoc]
+
 /-- 批准日与命令日同一时，报到失权（第 61 日）晚于兵役登记期限（第 40 日）。防误报；不作为缺陷入库；待法学复核。 -/
 theorem same_day_waiver_after_registration (d : Nat) :
     registrationDeadline d < waiverDay d := by
@@ -80,7 +101,7 @@ theorem waiver_before_registration (approvalDay orderDay : Nat)
   unfold waiverDay reportDeadline registrationDeadline
   omega
 
-/-- 边界算例：相隔 21 日时两期限同日届满，相隔 22 日时失权先到。
+/-- 边界算例：相隔 21 日时失权首日与兵役登记末日重合（同为第 61 日），相隔 22 日时失权首日早于登记末日。
 防误报；不作为缺陷入库；待法学复核。 -/
 theorem gap_boundary_witness :
     waiverDay 0 = registrationDeadline 21 ∧ waiverDay 0 < registrationDeadline 22 := by
@@ -127,7 +148,11 @@ theorem waiver_after_report (a : Nat) : reportDeadline a < waiverDay a := by
      externalFacts := ["确定安置地的日期。"] },
    officerDeadline⟩
 
-/-- 士兵的登记期限早于军官期限，当且仅当命令日比确定安置地之日早十日以上。
+/-- 军官的兵役登记期限精确等于确定安置地之日加 30 日。防误报；不作为缺陷入库；待法学复核。 -/
+theorem officer_deadline_eq (placementFixedDay : Nat) :
+    officerDeadline placementFixedDay = placementFixedDay + 30 := rfl
+
+/-- 士兵的登记期限早于军官期限，当且仅当命令日比确定安置地之日早十日以上（严格大于 10 日）。
 防误报；不作为缺陷入库；待法学复核。 -/
 theorem officer_later_iff (orderDay placementFixedDay : Nat) :
     registrationDeadline orderDay < officerDeadline placementFixedDay ↔
