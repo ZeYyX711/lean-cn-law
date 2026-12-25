@@ -1,5 +1,7 @@
 ## 《行政处罚法》第 71 条：当场收缴罚款的交款起算点（`CnLaw/Semantics/Administrative/AdministrativePenalty/OnSiteCollection.lean`）
 
+模块 `CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteCollection`，命名空间 `CnLaw.Semantics.AdministrativePenalty.OnSiteCollection`。
+
 语料依据（`lexifina/china-law@8cfb75cf`，《行政处罚法》，全国骨架 `cn_04_026`，2021-07-15 施行）：
 
 > 执法人员当场收缴的罚款，应当自收缴罚款之日起二日内，交至行政机关；在水上当场收缴的罚款，
@@ -24,14 +26,13 @@
 **行政机关一侧**：第 71 条只说行政机关「应当在二日内」缴付银行，没有写明二日自何日起算。
 本专题以外部给定的起算日表示，不把它推定为执法人员交款的次日。
 
-**建模边界**：依《行政处罚法》第 85 条（期间以日计算的，不包括法定节假日），本模型日期按统一工作日序整数表示，不换算具体公历节假日；水上情形假定抵岸不早于收缴。
+**建模边界**：依《行政处罚法》第 85 条，本条的二日属于该条列举的「二日、三日、五日、七日」期间，按工作日计算、不含法定节假日（不同于第 67 条第 3 款十五日缴款期等未列入该列举的按日期间）；本模型日期按统一工作日序整数表示，不换算具体公历节假日；水上情形假定抵岸不早于收缴。
 
 ## 查重与覆盖说明
 
 - `AdministrativePenalty/OnSiteFine.lean` 覆盖第 51、53、67–70 条的当场处罚与当场收缴要件（含一百元封顶、第 68 条第（二）项、第 69 条），本专题不重复这些内容。
 - `AdministrativePenalty/LateSurcharge.lean` 覆盖第 72 条的加处罚款，与本条无重叠。
-- 统一缺陷账本中《行政处罚法》的线索为第 18/24、33/57、61、66/72、72 条，均不涉及第 71 条。
-- `data/semantic_coverage` 此前登记该法第 13、14、32、33、36、51、60、63、64、72 条；本专题新增第 71 条。
+- 本专题覆盖分片 `data/semantic_coverage/onsite-fine-collection-caps.json` 仅新增《行政处罚法》（`cn_04_026`）第 71 条的语义登记，与既有模块无重叠。
 
 ## 复验
 
