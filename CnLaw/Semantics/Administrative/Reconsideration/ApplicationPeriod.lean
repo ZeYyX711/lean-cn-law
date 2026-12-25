@@ -51,6 +51,11 @@ open CnLaw
      externalFacts := ["知道或者应当知道行政行为的日期。"] },
    ordinaryDeadline⟩
 
+/-- 第 20 条第 1 款一般期限的全称精确刻画：任意知情日下均等于 `knowDay + 60`。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem ordinaryDeadline_eq (knowDay : Nat) :
+    ordinaryDeadline knowDay = knowDay + 60 := rfl
+
 /-- 第 21 条的绝对上限：自作出之日起，不动产二十年，其他五年。 -/
 @[legal_model] def absoluteDeadline (realEstate : Bool) (madeDay : Nat) : Nat := -- time-period-approx-ok: 只比较起算点与取小关系，年按 365 日折算；日历末日由 CnLaw.Kernel.TimePeriod 另行处理
   madeDay + if realEstate then 20 * 365 else 5 * 365
@@ -63,7 +68,13 @@ open CnLaw
      externalFacts := ["行政行为作出之日、是否因不动产提出。"] },
    absoluteDeadline⟩
 
-/-- 起算点不同：知道行为之日晚于作出之日时，一般期限整体后移，绝对上限不动。
+/-- 第 21 条绝对上限的全称精确刻画：不动产为作出之日起二十年（`20 * 365` 日），其他为五年（`5 * 365` 日）。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem absoluteDeadline_eq (realEstate : Bool) (madeDay : Nat) :
+    absoluteDeadline realEstate madeDay =
+      madeDay + if realEstate then 20 * 365 else 5 * 365 := rfl
+
+/-- 一般期限起算点后移：知道行为之日晚于作出之日时，一般期限严格后移。
 防误报；不作为缺陷入库；待法学复核。 -/
 theorem starts_differ (madeDay offset : Nat) (h : 0 < offset) :
     ordinaryDeadline (madeDay + offset) > ordinaryDeadline madeDay := by
@@ -111,6 +122,17 @@ theorem undisclosed_never_beyond_one_year (knowContentDay knowRightDay : Nat) :
   unfold undisclosedDeadline
   exact Nat.min_le_right _ _
 
+/-- 起算点对照：知道内容之日与知道权利之日同步后移 `offset > 0` 日时，
+一般期限与未告知期限均严格后移，而第 21 条绝对上限仅由作出之日决定、保持不变。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem start_points_contrast (k r m offset : Nat) (re : Bool) (h : 0 < offset) :
+    ordinaryDeadline (k + offset) > ordinaryDeadline k ∧
+    undisclosedDeadline (k + offset) (r + offset) > undisclosedDeadline k r ∧
+    absoluteDeadline re m = m + (if re then 20 * 365 else 5 * 365) := by
+  unfold ordinaryDeadline undisclosedDeadline absoluteDeadline
+  refine ⟨by omega, ?_, rfl⟩
+  omega
+
 /-! ## 三、三层叠加取最早 -/
 
 /-- 实际最后一日：一般期限、未告知封顶与绝对上限三者取最小。 -/
@@ -128,6 +150,13 @@ theorem undisclosed_never_beyond_one_year (knowContentDay knowRightDay : Nat) :
      scopeNote := "只核对三层期限的取小关系，不判断各层的适用事实。"
      externalFacts := ["知道行为内容之日、知道复议权利之日、作出之日、是否不动产、是否已告知。"] },
    lastDay⟩
+
+/-- 三层叠加的全称精确刻画：已告知取一般期限与绝对上限的较小者，未告知取未告知期限与绝对上限的较小者。
+防误报；不作为缺陷入库；待法学复核。 -/
+theorem lastDay_eq (k r m : Nat) (re d : Bool) :
+    lastDay k r m re d =
+      min (if d then ordinaryDeadline k else undisclosedDeadline k r)
+        (absoluteDeadline re m) := rfl
 
 /-- 已告知时，第 20 条第 3 款的一年封顶不适用。防误报；不作为缺陷入库；待法学复核。 -/
 theorem disclosed_ignores_cap (k r m : Nat) (re : Bool) :
