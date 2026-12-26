@@ -3,25 +3,37 @@
     "law_id": "cn_06_015",
     "article": "49",
     "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
-    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.no_common_award_deadline"
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.both_caps_jointly_satisfiable"
   },
   {
     "law_id": "cn_06_015",
     "article": "49",
     "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
-    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.conflict_survives_extension"
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.both_caps_jointly_satisfiable_with_extension"
   },
   {
     "law_id": "cn_06_015",
     "article": "49",
     "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
-    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.award_day_in_conflict_band"
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.award_day_in_divergence_band"
   },
   {
     "law_id": "cn_06_015",
     "article": "49",
     "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
-    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.aligned_cap_is_minimal"
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.award_day_in_extended_divergence_band"
+  },
+  {
+    "law_id": "cn_06_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.award_cap_boundaries"
+  },
+  {
+    "law_id": "cn_06_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.outlet_requires_no_award"
   },
   {
     "law_id": "cn_06_015",
@@ -33,7 +45,25 @@
     "law_id": "cn_06_015",
     "article": "49",
     "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.employer_window_open_iff"
+  },
+  {
+    "law_id": "cn_06_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
     "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.employer_window_closed_iff"
+  },
+  {
+    "law_id": "cn_06_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.worker_window_open_iff"
+  },
+  {
+    "law_id": "cn_06_015",
+    "article": "49",
+    "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.worker_window_closed_iff"
   },
   {
     "law_id": "cn_06_015",
@@ -51,13 +81,7 @@
     "law_id": "cn_06_015",
     "article": "49",
     "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
-    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.early_end_witness"
-  },
-  {
-    "law_id": "cn_06_015",
-    "article": "49",
-    "module": "CnLaw.Semantics.Social.OccupationalDisease.ProcedurePeriods",
-    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.worker_window_always_full"
+    "theorem": "CnLaw.Semantics.OccupationalDiseaseProcedure.window_spacing_witness"
   },
   {
     "law_id": "cn_06_015",
